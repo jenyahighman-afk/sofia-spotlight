@@ -277,3 +277,11 @@ test("1.82.0: the jazz group's spots show on its page", async () => {
   assert.equal(W.spotsHtml({ id: "x" }), ""); assert.match(W.spotsHtml({ spots: [{ t: "0:01", w: "<b>x</b>" }] }), /&lt;b&gt;x/);
   assert.match(src("js/views/dances.js"), /\$\{spotsHtml\(d\)\}/);
 });
+
+// 1.90.0: the team hair and makeup look.
+test("1.90.0: every competition dance and the comp packing list carry the team look", () => {
+  const D = json("dances"), P = json("packs");
+  for (const id of ["solo", "trio", "pitch-jazz", "pitch-contemp"]) { const h = D.find(d => d.id === id).hair; assert.match(h, /center part, low ponytail/, id); assert.match(h, /MAKI YIKA, "party go"/, id); assert.match(h, /Routine Details spreadsheet/, id); }
+  assert.match(D.find(d => d.id === "solo").hair, /^Per Hannah\. /);
+  assert.ok(P.comp.items.some(i => /wax stick/.test(i) && /hair ties matching/.test(i))); assert.ok(P.comp.items.some(i => /Backup costume: black leggings \+ black crop top/.test(i)));
+});
