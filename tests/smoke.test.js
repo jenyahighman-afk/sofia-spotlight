@@ -77,7 +77,7 @@ test("every screen initialises and renders with an empty family space (no throw,
     assert.equal((dl.match(/memo-how memo-rule/g) || []).length, cards, "the rules sit behind How does this work?"); assert.ok(dl.includes("“"), "the story itself stays in view"); }
   assert.match(read("js/views/dances.js"), /Google Photos/, "the links field says Google Photos albums go there");
   assert.ok(!dancePages().includes("<details class=\"more\" open"), "no More opened by default");
-  assert.ok(el("#practiceChecklist").innerHTML.split("pchk").length > (watchDay() ? 2 : shortDay() ? 5 : 10), "checklist rows rendered");
+  assert.ok(el("#practiceChecklist").innerHTML.split("pchk").length > (watchDay() ? 2 : shortDay() ? 5 : 8), "checklist rows rendered"); // 1.91.0: a full day over the winter break has 9 items (no trio or group runs that week), and the Dec 28 run failed on 10
   if (shortDay() && !watchDay()) assert.ok(el("#practiceChecklist").innerHTML.includes("Solo from the top · 5 min"), "a studio day has the memory run (its run item is 'Solo from the top · 5 min' since Build 4)");
   assert.ok(html.includes('<details class="more plan-fold" id="planFold">') && html.indexOf('id="planFold"') < html.indexOf('id="practiceChecklist"'), "the exercise list sits inside a closed fold on Practice");
   assert.match(el("#planCount").textContent, /^\d+ of \d+ done$/, "the fold's summary counts today's exercises");

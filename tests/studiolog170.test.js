@@ -285,3 +285,10 @@ test("1.90.0: every competition dance and the comp packing list carry the team l
   assert.match(D.find(d => d.id === "solo").hair, /^Per Hannah\. /);
   assert.ok(P.comp.items.some(i => /wax stick/.test(i) && /hair ties matching/.test(i))); assert.ok(P.comp.items.some(i => /Backup costume: black leggings \+ black crop top/.test(i)));
 });
+
+// 1.91.0: Sofia misses the Jan 3 team rehearsal.
+test("1.91.0: the Jan 3 team rehearsal is a not-attending note, not a studio day", async () => {
+  const e = json("events").find(x => x.id === "team-reconvene-0103");
+  assert.equal(e.kind, "hold"); assert.match(e.name, /^Not attending: /); assert.match(e.notes, /private time to rehearse before the showcase/);
+  const St = await import("../js/store.js"); assert.equal(St.isStudioDate(e), false); assert.equal(St.isCalendarOnly(e), true);
+});
