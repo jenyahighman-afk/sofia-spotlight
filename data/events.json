@@ -183,15 +183,15 @@
  },
  {
   "id": "team-reconvene-0103",
-  "kind": "class",
-  "short": "PITCH rehearsal",
-  "name": "Mandatory team reconvene rehearsal (PITCH)",
+  "kind": "hold",
+  "short": "Missing PITCH rehearsal",
+  "name": "Not attending: mandatory team rehearsal (PITCH)",
   "start": "2027-01-03",
   "end": "2027-01-03",
   "time": "",
   "room": "",
   "dances": "PITCH groups",
-  "notes": "Mandatory, the only team rehearsal before the showcase (La, Nov 4). Time not announced: see the December tab of the studio's schedule."
+  "notes": "Sofia can't make it: our travel plans changed. Mom emailed Ms. La on Dec 27 and asked to book private time to rehearse before the showcase. Waiting on her reply."
  },
  {
   "id": "wf",
