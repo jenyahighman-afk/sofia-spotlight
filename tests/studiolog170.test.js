@@ -310,3 +310,9 @@ test("1.93.0: PITCH high ponytails (pink scrunchie for jazz), barefoot; showcase
   assert.ok(P.comp.items.some(i => /Pink scrunchie/.test(i)));
   assert.equal(wf.start, "2027-01-08"); assert.match(wf.notes, /4:20–4:30 PM/); assert.match(wf.notes, /4:50–5:00 PM/); assert.match(wf.notes, /3:50 PM/); assert.match(wf.charge, /\$75 .*Jan 2, 2027/);
 });
+
+// 1.94.0: the showcase practice videos.
+test("1.94.0: the jazz and acro class dances link their routine videos in Memorize it", async () => {
+  const D = json("dances"), { videoLinks } = await import("../js/memo.js");
+  for (const id of ["wf-jazz", "wf-acro"]) { const v = videoLinks(D.find(d => d.id === id)); assert.equal(v.length, 2, id); assert.match(v[0].url, /^https:\/\/drive\.google\.com\/file\/d\//); assert.match(v[1].url, /drive\/folders\/19RG7Lkft7Oohkv_sx6OoAxIVGwJsf6mT/); }
+});
