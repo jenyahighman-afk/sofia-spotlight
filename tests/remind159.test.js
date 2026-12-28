@@ -26,7 +26,7 @@ test("the dates that differ from the weekday: closures, the light week, the nigh
   S.events = {}; S.practice = {}; const d = dates();
   for (const x of ["2026-11-26", "2026-11-27", "2027-01-07"]) // Nov 29 left this list in 1.73.0: the trio private booked that Sunday makes it a studio day
   for (const x of ["2026-11-26", "2026-11-27", "2027-01-07"]) assert.equal(x in d, false, x + ": a home weekday stays a home day, light week or not (one line for every home day)");
-  for (const x of ["2026-11-25", "2026-11-28", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26", "2026-12-28"]) assert.equal(d[x], "home", x + ": a closure's class days are home days");
+  for (const x of ["2026-11-25", "2026-11-28", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26"]) assert.equal(d[x], "home", x + ": a closure's class days are home days"); // 1.92.0: Mon Dec 28 has two privates
   assert.equal(d["2027-01-08"], "off", "show day: no practice nudge");
   for (const x of ["2026-11-02", "2026-11-03", "2026-11-05", "2026-11-07", "2026-12-15"]) assert.equal(x in d, false, x + " is its weekday's usual kind");
   assert.equal(d["2027-02-15"], "home", "the Mid-Winter closure's Monday");
@@ -105,6 +105,6 @@ test("memory-run-only days: the short plan, whatever the weekday, on Today's pla
   S.events = {}; S.practice = {}; const { sessionRules } = ST_SEASON;
   for (const x of ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01"]) { assert.equal(sessionRules(x).short, true, x); assert.ok(planFor(x).some(i => i.id === "mem-top"), x + " is the memory run"); assert.equal(RM.reminderKind(x), "home", x + " is a home day (Winter Break), one nudge"); }
   assert.equal("2026-12-31" in dates(), false, "a usual home Thursday"); assert.equal("2027-01-01" in dates(), false, "a usual home Friday"); assert.equal(dates()["2026-12-29"], "home", "a closure Tuesday");
-  assert.equal(sessionRules("2026-12-28").short, false, "the day before stays a full session"); assert.equal(dates()["2026-12-28"], "home");
+  assert.equal(sessionRules("2026-12-28").short, false, "the day before stays a full session"); assert.notEqual(dates()["2026-12-28"], "home", "1.92.0: Mon Dec 28 has two privates, a studio day like any Monday");
   assert.equal(sessionRules("2027-01-03").short, false, "the Sunday after is back to normal");
 });

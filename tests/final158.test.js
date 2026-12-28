@@ -64,7 +64,7 @@ test("the studio's closures (its important dates): no classes, her class days ar
   const ids = ST.calendarOnly().map(e => e.id); assert.ok(ids.includes("closed-thanksgiving") && ids.includes("closed-winter")); assert.ok(!ST.events().some(e => e.kind === "closed"));
   assert.deepEqual(studioOn("2026-12-21", got.classes, [], []).length > 0 ? "class" : "none", "class", "without the closures Monday has classes");
   assert.equal(studioOn("2026-12-21", got.classes, [], ST.closures()).length, 0, "Winter Break: no classes");
-  for (const d of ["2026-12-19", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26", "2026-12-28", "2026-12-30"]) assert.equal(dayKind(d, dayOpts()), "home", d + " is a home day");
+  for (const d of ["2026-12-19", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26", "2026-12-30"]) assert.equal(dayKind(d, dayOpts()), "home", d + " is a home day"); // 1.92.0: Mon Dec 28 has two privates, so it is a studio day
   assert.ok(planFor("2026-12-21").length > 10, "a full session on a break Monday");
   assert.notEqual(dayKind("2027-01-02", dayOpts()), "home", "back Sat Jan 2: the studio"); assert.notEqual(dayKind("2026-12-15", dayOpts()), "home", "Tue Dec 15: classes as usual");
   assert.equal(dayKind("2026-11-25", dayOpts()), "home", "Thanksgiving Wednesday"); assert.equal(homeLine("2026-11-26", dayOpts()), "memory run", "the light week's home days say the memory run");

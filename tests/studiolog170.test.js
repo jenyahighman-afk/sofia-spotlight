@@ -292,3 +292,11 @@ test("1.91.0: the Jan 3 team rehearsal is a not-attending note, not a studio day
   assert.equal(e.kind, "hold"); assert.match(e.name, /^Not attending: /); assert.match(e.notes, /private time to rehearse before the showcase/);
   const St = await import("../js/store.js"); assert.equal(St.isStudioDate(e), false); assert.equal(St.isCalendarOnly(e), true);
 });
+
+// 1.92.0: the Dec 28 back-to-back privates.
+test("1.92.0: the Dec 28 solo and trio privates are studio dates", async () => {
+  const E = json("events"), solo = E.find(x => x.id === "solo-rehearsal-1228"), trio = E.find(x => x.id === "trio-private-1228");
+  assert.deepEqual([solo.start, solo.time, trio.start, trio.time], ["2026-12-28", "2:00–2:30", "2026-12-28", "2:30–3:00"]);
+  const St = await import("../js/store.js"), Sd = await import("../js/studio.js");
+  assert.ok(St.isStudioDate(solo) && St.isStudioDate(trio)); assert.equal(Sd.routineOf(solo), "solo"); assert.equal(Sd.routineOf(trio), "trio");
+});
