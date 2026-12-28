@@ -281,8 +281,8 @@ test("1.82.0: the jazz group's spots show on its page", async () => {
 // 1.90.0: the team hair and makeup look.
 test("1.90.0: every competition dance and the comp packing list carry the team look", () => {
   const D = json("dances"), P = json("packs");
-  for (const id of ["solo", "trio", "pitch-jazz", "pitch-contemp"]) { const h = D.find(d => d.id === id).hair; assert.match(h, /center part, low ponytail/, id); assert.match(h, /MAKI YIKA, "party go"/, id); assert.match(h, /Routine Details spreadsheet/, id); }
-  assert.match(D.find(d => d.id === "solo").hair, /^Per Hannah\. /);
+  for (const id of ["solo", "trio"]) { const h = D.find(d => d.id === id).hair; assert.match(h, /center part, low ponytail/, id); assert.match(h, /MAKI YIKA, "party go"/, id); assert.match(h, /Routine Details spreadsheet/, id); }
+  assert.match(D.find(d => d.id === "solo").hair, /^Per Hannah\. /); // 1.93.0: the PITCH groups follow the Costume Guide instead (their own test)
   assert.ok(P.comp.items.some(i => /wax stick/.test(i) && /hair ties matching/.test(i))); assert.ok(P.comp.items.some(i => /Backup costume: black leggings \+ black crop top/.test(i)));
 });
 
@@ -299,4 +299,14 @@ test("1.92.0: the Dec 28 solo and trio privates are studio dates", async () => {
   assert.deepEqual([solo.start, solo.time, trio.start, trio.time], ["2026-12-28", "2:00–2:30", "2026-12-28", "2:30–3:00"]);
   const St = await import("../js/store.js"), Sd = await import("../js/studio.js");
   assert.ok(St.isStudioDate(solo) && St.isStudioDate(trio)); assert.equal(Sd.routineOf(solo), "solo"); assert.equal(Sd.routineOf(trio), "trio");
+});
+
+// 1.93.0: PITCH hair from the Costume Guide, and the showcase days from La's Dec 12 email.
+test("1.93.0: PITCH high ponytails (pink scrunchie for jazz), barefoot; showcase Jan 8–9 + dress rehearsal Jan 10", () => {
+  const D = json("dances"), P = json("packs"), wf = json("events").find(e => e.id === "wf");
+  const jz = D.find(d => d.id === "pitch-jazz"), ct = D.find(d => d.id === "pitch-contemp");
+  assert.match(jz.hair, /HIGH ponytail with a PINK SCRUNCHIE/); assert.match(ct.hair, /HIGH ponytail/); assert.doesNotMatch(jz.hair + ct.hair, /low ponytail/);
+  for (const d of [jz, ct]) { assert.match(d.hair, /MAKI YIKA, "party go"/); assert.match(d.shoes, /^Bare feet/); }
+  assert.ok(P.comp.items.some(i => /Pink scrunchie/.test(i)));
+  assert.equal(wf.start, "2027-01-08"); assert.match(wf.notes, /4:20–4:30 PM/); assert.match(wf.notes, /4:50–5:00 PM/); assert.match(wf.notes, /3:50 PM/); assert.match(wf.charge, /\$75 .*Jan 2, 2027/);
 });
