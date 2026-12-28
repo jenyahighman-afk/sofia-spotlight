@@ -38,7 +38,7 @@ test("the December dates: the group showing is a studio day; the solo-trio pair,
   assert.ok(ST.studioDates().some(e => e.id === "sdt-showing-1206")); assert.ok(!ST.calendarOnly().some(e => e.id === "sdt-showing-1206")); assert.ok(!ST.calendarOnly().some(e => e.id === "sdt-showing-1212"), "1.58.0: once one is picked the other date leaves the calendar");
   assert.notEqual(dayKind("2026-12-06", { ...dayOpts(), oneOffs: ST.studioDates() }), "home", "picked: Dec 6 is a studio day (the memory run at home)");
   assert.equal(routineOf(ST.studioDates().find(e => e.id === "sdt-showing-1206")), "other", "a showing is not a trio private");
-  assert.deepEqual(privatesStatus(ST.studioDates(), "2026-12").map(s => s.have), [0, 0]);
+  assert.deepEqual(privatesStatus(ST.studioDates(), "2026-12").map(s => s.have), [1, 1], "1.92.0: the Dec 28 solo and trio privates count");
   S.events = { "sdt-showing-1206": { chosen: null }, "sdt-showing-1212": { chosen: null } };
   const cal = calendarHtml("2026-11-01"); assert.match(cal, /studioPick\('sdt-showing-1206'\)">✓ This one/); assert.match(cal, /sign up for one/); assert.match(cal, /Hold weekend/); assert.doesNotMatch(cal, /deadline-1107'\)/, "a deadline has no button");
   assert.match(src("js/studio.js"), /expose\(\{ openRehearsal, studioDel, studioPick, studioUnpick \}\)/); assert.match(src("js/views/schedule.js"), /upcomingHtml\(\)\+calendarHtml\(\)/);

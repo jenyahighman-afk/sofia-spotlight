@@ -182,6 +182,30 @@
   "notes": "No classes (the studio's important dates). Her usual class days are full home days. Settled by La's Nov 4 email: no team rehearsal or team technique on Sat Dec 19 (privates may be offered Dec 19–20); the studio re-opens Sat Jan 2 (team technique likely runs); the mandatory team rehearsal is SUN JAN 3, the only one before the showcase."
  },
  {
+  "id": "solo-rehearsal-1228",
+  "kind": "class",
+  "name": "Solo rehearsal with Angie",
+  "start": "2026-12-28",
+  "end": "2026-12-28",
+  "time": "2:00–2:30",
+  "room": "",
+  "dances": "Solo",
+  "notes": "Booked by La (Dec 27). The trio private follows right after at 2:30.",
+  "teacher": "Angie"
+ },
+ {
+  "id": "trio-private-1228",
+  "kind": "class",
+  "name": "Trio private",
+  "start": "2026-12-28",
+  "end": "2026-12-28",
+  "time": "2:30–3:00",
+  "room": "Studio 6",
+  "dances": "Trio",
+  "notes": "With La: costume try-on and a run in costume. Moved from 3:00 to 2:30 (La, Dec 27). Start in Studio 6; if La isn't there, go to the main space.",
+  "teacher": "Larisa Eronemo"
+ },
+ {
   "id": "team-reconvene-0103",
   "kind": "hold",
   "short": "Missing PITCH rehearsal",
