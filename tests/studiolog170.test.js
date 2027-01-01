@@ -324,7 +324,7 @@ test("1.95.0: her two shows are Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 
   assert.match(wf.type, /Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 PM/);
   assert.match(wf.times, /Show 6: be there 4:00 PM, the show starts 4:30 PM/); assert.match(wf.times, /Show 7: be there 5:30 PM, the show starts 6:00 PM/); assert.match(wf.times, /Sun Jan 10 \(PITCH dress rehearsal\): be there 3:50 PM/);
   assert.match(wf.dances, /Show 6: Acro and Ballet III class dances/); assert.match(wf.dances, /Show 7: Contemporary III, Jazz Tech III and Ballroom class dances/);
-  assert.match(wf.notes, /tickets for Show 6 and for Show 7/); assert.match(wf.notes, /in no Friday show/);
+  assert.match(wf.notes, /TICKETS: PURCHASED for Show 6 and for Show 7/); assert.match(wf.notes, /in no Friday show/); // 1.97.0: bought Jan 1
   const show = { "wf-acro": [6, "1st"], "wf-ballet": [6, "6th"], "wf-contemp": [7, "4th"], "wf-jazz": [7, "8th"], "wf-ballroom": [7, "12th"] };
   for (const [id, [n, pos]] of Object.entries(show)) { const d = D.find(x => x.id === id); assert.match(d.notes, new RegExp(`^Show ${n} · Sat Jan 9 · starts ${n === 6 ? "4:30 PM, be there 4:00 PM" : "6:00 PM, be there 5:30 PM"} · ${pos} dance in the show`), id); }
   assert.equal(D.find(x => x.id === "wf-hiphop").deleted, true, "1.96.0: the Hip Hop II card is removed"); assert.doesNotMatch(wf.dances + wf.times, /hip hop/i);
@@ -348,4 +348,13 @@ test("1.96.0: the Hip Hop II card is gone from the app, even when the family spa
     assert.ok(!ST.dances().some(d => d.id === "wf-hiphop"), "a saved copy does not bring it back");
     const wf = json("events").find(e => e.id === "wf"); assert.doesNotMatch(KE.wearHtml(KE.wearRows(ST.dances(), wf)), /Hip Hop/, "not in what to wear either");
   } finally { ST.S.dances = keep; }
+});
+
+// 1.97.0: the showcase tickets are purchased.
+test("1.97.0: the tickets for Show 6 and Show 7 are marked purchased on Grown-ups → Events; her Events card still has no ticket talk", async () => {
+  const wf = json("events").find(e => e.id === "wf");
+  assert.match(wf.notes, /^UPDATE from the studio website/); assert.match(wf.notes, /TICKETS: PURCHASED for Show 6 and for Show 7 \(Jenya, Jan 1\)/);
+  assert.doesNotMatch(wf.notes, /TICKETS: the family needs tickets/);
+  assert.match(wf.cost, /tickets \$10 each: purchased Jan 1 for Show 6 and Show 7/);
+  const KE = await import("../js/kidevents.js"); assert.doesNotMatch(KE.kidEventRow(wf, "2027-01-02", {}, json("dances")), /ticket|purchased/i);
 });
