@@ -859,6 +859,7 @@
  },
  {
   "id": "wf-hiphop",
+  "deleted": true,
   "name": "Winter Formal · Hip Hop II class dance",
   "song": "",
   "style": "Hip hop",
@@ -871,7 +872,7 @@
   "map": "",
   "strengths": [],
   "corrections": [],
-  "notes": "Not in a show: she is on no hip hop roster in the studio's show line-up (read Jan 1). Jr Hip Hop II came off her weekly schedule on Nov 13."
+  "notes": "Removed from the app in 1.96.0 (Jenya, Jan 1): she is on no hip hop roster in the studio's show line-up (read Jan 1), and Jr Hip Hop II came off her weekly schedule on Nov 13. The entry stays here marked deleted, the same way Grown-ups → Remove does it, so a copy saved in the family space cannot bring the card back."
  },
  {
   "id": "wf-ballroom",
