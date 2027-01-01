@@ -136,7 +136,7 @@ test("a note starts from the class: one tap gives the class and its teacher; the
   assert.match(h, /data-about="" data-cls="Mini\/Jr Acro II\/III" onclick="slSaidAdd\(\)"/, "the dance or skill is not pre-picked"); assert.match(h, /aria-pressed="false">Solo/);
   const card = L.notesCardHtml([n], { today: D, practice: {}, label: () => "🏫 Acro II/III" }); assert.match(card, /🏫 Acro II\/III · 👩‍🏫 Ava Wine · 🏫 Today/);
   assert.equal(L.hasLog(L.studioRec(practice, "2026-11-16")), true, "being at a class is a log");
-  const plan = json("plan15"); assert.ok(plan.checkpoints.some(c => /DRESS REHEARSAL at the studio, in full costume/.test(c.t))); assert.ok(plan.checkpoints.some(c => c.show && /PITCH groups on stage/.test(c.t)));
+  const plan = json("plan15"); assert.ok(plan.checkpoints.some(c => /DRESS REHEARSAL at the studio, in full costume/.test(c.t))); assert.ok(plan.checkpoints.some(c => c.show && /Winter Showcase ★/.test(c.t))); // 1.95.0: the ★ is her class dances in Show 6 and Show 7; PITCH on stage is the closed Jan 10 dress rehearsal
   assert.doesNotMatch(src("data/classes.json") + src("data/events.json") + src("README.md") + src("js/studiolog.js"), /beclassmanager\.com\/api\/public\/calendars/, "the portal's private feed link is not in the repository");
 });
 
@@ -308,11 +308,30 @@ test("1.93.0: PITCH high ponytails (pink scrunchie for jazz), barefoot; showcase
   assert.match(jz.hair, /HIGH ponytail with a PINK SCRUNCHIE/); assert.match(ct.hair, /HIGH ponytail/); assert.doesNotMatch(jz.hair + ct.hair, /low ponytail/);
   for (const d of [jz, ct]) { assert.match(d.hair, /MAKI YIKA, "party go"/); assert.match(d.shoes, /^Bare feet/); }
   assert.ok(P.comp.items.some(i => /Pink scrunchie/.test(i)));
-  assert.equal(wf.start, "2027-01-08"); assert.match(wf.notes, /4:20–4:30 PM/); assert.match(wf.notes, /4:50–5:00 PM/); assert.match(wf.notes, /3:50 PM/); assert.match(wf.charge, /\$75 .*Jan 2, 2027/);
+  assert.equal(wf.start, "2027-01-09"); assert.match(wf.notes, /4:20–4:30 PM/); assert.match(wf.notes, /4:50–5:00 PM/); assert.match(wf.notes, /3:50 PM/); assert.match(wf.charge, /\$75 .*Jan 2, 2027/);
 });
 
 // 1.94.0: the showcase practice videos.
 test("1.94.0: the jazz and acro class dances link their routine videos in Memorize it", async () => {
   const D = json("dances"), { videoLinks } = await import("../js/memo.js");
   for (const id of ["wf-jazz", "wf-acro"]) { const v = videoLinks(D.find(d => d.id === id)); assert.equal(v.length, 2, id); assert.match(v[0].url, /^https:\/\/drive\.google\.com\/file\/d\//); assert.match(v[1].url, /drive\/folders\/19RG7Lkft7Oohkv_sx6OoAxIVGwJsf6mT/); }
+});
+
+// 1.95.0: Show 6 and Show 7 (the studio's Informal Showcase line-up and its Sammamish quick reference guide, read Jan 1).
+test("1.95.0: her two shows are Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 PM, on the event, the class dances and show day", async () => {
+  const D = json("dances"), wf = json("events").find(e => e.id === "wf"), plan = json("plan15");
+  assert.equal(wf.start, "2027-01-09"); assert.equal(wf.end, "2027-01-10"); assert.equal(plan.showDay, "2027-01-09");
+  assert.match(wf.type, /Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 PM/);
+  assert.match(wf.times, /Show 6: be there 4:00 PM, the show starts 4:30 PM/); assert.match(wf.times, /Show 7: be there 5:30 PM, the show starts 6:00 PM/); assert.match(wf.times, /Sun Jan 10 \(PITCH dress rehearsal\): be there 3:50 PM/);
+  assert.match(wf.dances, /Show 6: Acro and Ballet III class dances/); assert.match(wf.dances, /Show 7: Contemporary III, Jazz Tech III and Ballroom class dances/);
+  assert.match(wf.notes, /tickets for Show 6 and for Show 7/); assert.match(wf.notes, /in no Friday show/);
+  const show = { "wf-acro": [6, "1st"], "wf-ballet": [6, "6th"], "wf-contemp": [7, "4th"], "wf-jazz": [7, "8th"], "wf-ballroom": [7, "12th"] };
+  for (const [id, [n, pos]] of Object.entries(show)) { const d = D.find(x => x.id === id); assert.match(d.notes, new RegExp(`^Show ${n} · Sat Jan 9 · starts ${n === 6 ? "4:30 PM, be there 4:00 PM" : "6:00 PM, be there 5:30 PM"} · ${pos} dance in the show`), id); }
+  assert.match(D.find(x => x.id === "wf-hiphop").notes, /^Not in a show/); assert.doesNotMatch(wf.dances + wf.times, /hip hop/i);
+  // The kid's Events card shows when to be there; the class dances' clothes still fold in (the word "class" in `dances`).
+  const KE = await import("../js/kidevents.js"); const row = KE.kidEventRow(wf, "2027-01-02", {}, D);
+  assert.match(row, /⏰ When to be there/); assert.match(row, /Show 6: be there 4:00 PM/); assert.match(row, /kev-wear/); assert.doesNotMatch(row, /tickets/i, "ticket talk stays on Grown-ups");
+  // Show day follows: Sat Jan 9 is the show, Fri Jan 8 the night before, Fri Jan 8 is no longer a show day.
+  const S15 = await import("../js/season15.js");
+  assert.equal(S15.sessionRules("2027-01-09", plan).show, true); assert.equal(S15.sessionRules("2027-01-08", plan).show, false); assert.equal(S15.sessionRules("2027-01-08", plan).nightBefore, true);
 });

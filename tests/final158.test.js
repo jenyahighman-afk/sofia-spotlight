@@ -49,14 +49,14 @@ test("a pick settles its pair: the other date leaves the calendar; un-picking br
   assert.match(src("js/studio.js"), /chosen: null \}\); \}/); S.events = {};
 });
 
-test("show day (Fri Jan 8): no home practice, no Play lock, the checklist; the night before stays the marking memory run", () => {
+test("show day (Sat Jan 9): no home practice, no Play lock, the checklist; the night before stays the marking memory run", () => {
   S.events = {}; S.practice = {};
-  assert.equal(dayKind("2027-01-08", dayOpts()), "show"); assert.equal(sessionRules("2027-01-08").show, true); assert.deepEqual(planFor("2027-01-08"), []);
-  assert.match(danceButtons({ kind: "show" }), /🎒 Show day checklist/); assert.doesNotMatch(danceButtons({ kind: "show" }), /openPlayer/); assert.equal(gamesFor("2027-01-08", { home: false, done: false }).gate, false);
-  assert.equal(homeLine("2027-01-08", dayOpts()), "Show day ★"); assert.match(momTodayLine("2027-01-08", { kind: "show" }).text, /show day ★ no home practice/);
-  assert.notEqual(dayKind("2027-01-07", dayOpts()), "show"); assert.ok(planFor("2027-01-07").length > 0, "the night before keeps its run");
-  const wf = json("events").find(e => e.id === "wf"); assert.equal(wf.paused, true); assert.ok(isPaused("2027-01-08", [], [wf]), "the streak pauses on the Showcase weekend");
-  assert.match(wf.type, /Competitive Showcase \(PITCH groups on stage\)/); assert.match(wf.type, /Informal Performance Showcase \(her classes\) · Fri Jan 8 & Sat Jan 9/); assert.match(wf.type, /dress rehearsal Sun Jan 10/); // 1.93.0: La's Dec 12 email splits the days
+  assert.equal(dayKind("2027-01-09", dayOpts()), "show"); assert.equal(sessionRules("2027-01-09").show, true); assert.deepEqual(planFor("2027-01-09"), []);
+  assert.match(danceButtons({ kind: "show" }), /🎒 Show day checklist/); assert.doesNotMatch(danceButtons({ kind: "show" }), /openPlayer/); assert.equal(gamesFor("2027-01-09", { home: false, done: false }).gate, false);
+  assert.equal(homeLine("2027-01-09", dayOpts()), "Show day ★"); assert.match(momTodayLine("2027-01-09", { kind: "show" }).text, /show day ★ no home practice/);
+  assert.notEqual(dayKind("2027-01-08", dayOpts()), "show"); assert.ok(planFor("2027-01-08").length > 0, "the night before keeps its run");
+  const wf = json("events").find(e => e.id === "wf"); assert.equal(wf.paused, true); assert.ok(isPaused("2027-01-09", [], [wf]), "the streak pauses on the Showcase weekend");
+  assert.match(wf.type, /Competitive Showcase \(PITCH groups on stage\)/); assert.match(wf.type, /Informal Performance Showcase \(her classes\) · Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 PM/); assert.match(wf.type, /dress rehearsal Sun Jan 10/); // 1.93.0: La's Dec 12 email splits the days; 1.95.0: her two shows
 });
 
 test("the studio's closures (its important dates): no classes, her class days are full home days; calendar-only, never a show", () => {
@@ -74,7 +74,7 @@ test("the studio's closures (its important dates): no classes, her class days ar
 test("finish lines: today's first even when an older one waits for a tick; the unpicked showing follows its dates", () => {
   const cps = allCheckpoints(plan15, [], "2026-12-08"); const s = cps.find(c => /Solo \+ trio DRESS REHEARSAL/.test(c.t)); assert.equal(s.d, "2026-12-12", "after Dec 6 it moves to Dec 12");
   assert.equal(allCheckpoints(plan15, [], "2026-11-01").find(c => c.id === s.id).d, "2026-12-06");
-  const cp = nextCheckpoint("2027-01-08", plan15, [], {}); assert.equal(cp.state, "today"); assert.match(cp.t, /Winter Showcase/);
+  const cp = nextCheckpoint("2027-01-09", plan15, [], {}); assert.equal(cp.state, "today"); assert.match(cp.t, /Winter Showcase/);
 });
 
 test("the rest: kick-overs only in class (schema 54), the trio card, Mom's taper flag, the gap nudge off on Mondays, the late-night Pass line", () => {

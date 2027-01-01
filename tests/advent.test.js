@@ -13,11 +13,11 @@ const { doorsFor, canOpen, openedDates, stickerBook, missedDoors, openPatch, doo
 const { S, migrateDoc, SCHEMA_VERSION, setBackend } = await import("../js/store.js");
 const src = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 
-test("the doors: one a day from Oct 17 to the Winter Showcase on Jan 8, counting down to a show-day door", () => {
-  const ev = showEvent(adv, evs); assert.equal(ev.id, "wf"); assert.equal(ev.start, "2027-01-08");
-  const d = doorsFor(adv, evs); assert.equal(d.length, 84, "Oct 17 to Jan 8 inclusive"); assert.equal(d[0].date, "2026-10-17"); assert.equal(d[0].left, 83); assert.equal(d.at(-1).date, "2027-01-08"); assert.equal(d.at(-1).left, 0); assert.equal(d.at(-1).kind, "show");
+test("the doors: one a day from Oct 17 to the Winter Showcase on Jan 9, counting down to a show-day door", () => {
+  const ev = showEvent(adv, evs); assert.equal(ev.id, "wf"); assert.equal(ev.start, "2027-01-09"); // 1.95.0: her shows are Sat Jan 9
+  const d = doorsFor(adv, evs); assert.equal(d.length, 85, "Oct 17 to Jan 9 inclusive"); assert.equal(d[0].date, "2026-10-17"); assert.equal(d[0].left, 84); assert.equal(d.at(-1).date, "2027-01-09"); assert.equal(d.at(-1).left, 0); assert.equal(d.at(-1).kind, "show");
   for (let i = 1; i < d.length; i++) assert.equal(Date.parse(d[i].date) - Date.parse(d[i - 1].date), 86400000, "consecutive days: " + d[i].date);
-  assert.ok(d.filter(x => x.kind === "stars").every(x => x.n % 7 === 0), "every 7th door is a star bonus"); assert.equal(d.filter(x => x.kind === "stars").length, 11, "doors 7, 14 … 77; door 84 is show day");
+  assert.ok(d.filter(x => x.kind === "stars").every(x => x.n % 7 === 0), "every 7th door is a star bonus"); assert.equal(d.filter(x => x.kind === "stars").length, 12, "doors 7, 14 … 84; door 85 is show day");
   const kinds = new Set(d.map(x => x.kind)); for (const k of ["sticker", "fact", "challenge", "stars", "show"]) assert.ok(kinds.has(k), k);
   assert.ok(d.every(x => x.item), "every door has something behind it"); assert.ok(d.every(x => doorText(x).length > 10 && !/undefined/.test(doorText(x))), "and a line to say");
   assert.deepEqual(doorsFor(adv, []), [], "no show, no calendar"); assert.deepEqual(doorsFor({ ...adv, from: "2027-02-01" }, evs), [], "a start after the show makes no doors");

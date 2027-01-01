@@ -21,7 +21,7 @@ test("comp mode switches on a week before a competition or showcase, not for a c
   assert.equal(COMP_DAYS_BEFORE, 7);
 });
 test("the comp weekend runs from the day before the event to its last day", () => {
-  assert.equal(compWeekend("2027-01-07", events).id, "wf"); assert.equal(compWeekend("2027-01-10", events).id, "wf"); assert.equal(compWeekend("2027-01-06", events), null); assert.equal(compWeekend("2027-01-11", events), null);
+  assert.equal(compWeekend("2027-01-08", events).id, "wf"); assert.equal(compWeekend("2027-01-10", events).id, "wf"); assert.equal(compWeekend("2027-01-07", events), null); assert.equal(compWeekend("2027-01-11", events), null);
   assert.ok(COMP_STEPS.length >= 5 && COMP_STEPS.every(s => s.id && s.t.length <= 45));
 });
 test("a comp-week plan has one core and one legs item, no trick drill or aerial mission, and still runs every dance", () => {
