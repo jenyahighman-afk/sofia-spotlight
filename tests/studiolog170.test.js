@@ -327,11 +327,25 @@ test("1.95.0: her two shows are Sat Jan 9: Show 6 at 4:30 PM and Show 7 at 6:00 
   assert.match(wf.notes, /tickets for Show 6 and for Show 7/); assert.match(wf.notes, /in no Friday show/);
   const show = { "wf-acro": [6, "1st"], "wf-ballet": [6, "6th"], "wf-contemp": [7, "4th"], "wf-jazz": [7, "8th"], "wf-ballroom": [7, "12th"] };
   for (const [id, [n, pos]] of Object.entries(show)) { const d = D.find(x => x.id === id); assert.match(d.notes, new RegExp(`^Show ${n} · Sat Jan 9 · starts ${n === 6 ? "4:30 PM, be there 4:00 PM" : "6:00 PM, be there 5:30 PM"} · ${pos} dance in the show`), id); }
-  assert.match(D.find(x => x.id === "wf-hiphop").notes, /^Not in a show/); assert.doesNotMatch(wf.dances + wf.times, /hip hop/i);
+  assert.equal(D.find(x => x.id === "wf-hiphop").deleted, true, "1.96.0: the Hip Hop II card is removed"); assert.doesNotMatch(wf.dances + wf.times, /hip hop/i);
   // The kid's Events card shows when to be there; the class dances' clothes still fold in (the word "class" in `dances`).
   const KE = await import("../js/kidevents.js"); const row = KE.kidEventRow(wf, "2027-01-02", {}, D);
   assert.match(row, /⏰ When to be there/); assert.match(row, /Show 6: be there 4:00 PM/); assert.match(row, /kev-wear/); assert.doesNotMatch(row, /tickets/i, "ticket talk stays on Grown-ups");
   // Show day follows: Sat Jan 9 is the show, Fri Jan 8 the night before, Fri Jan 8 is no longer a show day.
   const S15 = await import("../js/season15.js");
   assert.equal(S15.sessionRules("2027-01-09", plan).show, true); assert.equal(S15.sessionRules("2027-01-08", plan).show, false); assert.equal(S15.sessionRules("2027-01-08", plan).nightBefore, true);
+});
+
+// 1.96.0: the Hip Hop II class dance card is removed.
+test("1.96.0: the Hip Hop II card is gone from the app, even when the family space holds an edited copy; the other five class dances stay", async () => {
+  const D = json("dances"), ST = await import("../js/store.js"), KE = await import("../js/kidevents.js"), V = await import("../js/views/dances.js");
+  const hh = D.find(d => d.id === "wf-hiphop"); assert.equal(hh.deleted, true);
+  const keep = ST.S.dances; try {
+    ST.S.dances = {}; const ids = ST.dances().map(d => d.id); assert.ok(!ids.includes("wf-hiphop"));
+    assert.deepEqual(V.danceGroups(ST.dances()).cls.map(d => d.id), ["wf-ballet", "wf-acro", "wf-jazz", "wf-ballroom", "wf-contemp"]);
+    assert.deepEqual(V.danceGroups(ST.dances()).comp.map(d => d.id), ["solo", "trio", "pitch-jazz", "pitch-contemp"]);
+    ST.S.dances = { "wf-hiphop": { id: "wf-hiphop", name: "Winter Formal · Hip Hop II class dance", shoes: "Sneakers" } }; // an edit saved before the removal
+    assert.ok(!ST.dances().some(d => d.id === "wf-hiphop"), "a saved copy does not bring it back");
+    const wf = json("events").find(e => e.id === "wf"); assert.doesNotMatch(KE.wearHtml(KE.wearRows(ST.dances(), wf)), /Hip Hop/, "not in what to wear either");
+  } finally { ST.S.dances = keep; }
 });

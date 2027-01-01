@@ -18,16 +18,16 @@ const clearS = () => { for (const k of Object.keys(S)) S[k] = {}; };
 test("which dances are class dances; the tiles' two groups keep the list's order", () => {
   assert.equal(D.isClassDance({ id: "wf-ballet", name: "Winter Formal · Ballet III class dance" }), true); assert.equal(D.isClassDance({ id: "d123", name: "Tap class dance" }), true, "a family-added class dance too");
   for (const id of ["solo", "trio", "pitch-jazz", "pitch-contemp"]) assert.equal(D.isClassDance(got.dances.find(d => d.id === id)), false, id);
-  const g = D.danceGroups(got.dances); assert.deepEqual(g.comp.map(d => d.id), ["solo", "trio", "pitch-jazz", "pitch-contemp"]); assert.equal(g.cls.length, 6); assert.ok(g.cls.every(d => /^wf-/.test(d.id)));
+  const g = D.danceGroups(got.dances); assert.deepEqual(g.comp.map(d => d.id), ["solo", "trio", "pitch-jazz", "pitch-contemp"]); assert.equal(g.cls.length, 6); assert.ok(g.cls.every(d => /^wf-/.test(d.id))); assert.equal(D.danceGroups(got.dances.filter(d => !d.deleted)).cls.length, 5, "1.96.0: the Hip Hop II card is removed (marked deleted), so the app shows five class dances");
   assert.deepEqual(D.danceGroups(null), { comp: [], cls: [] });
   assert.equal(D.danceTricks({ id: "solo" }).length, got.skills.styles.solo.skills.length, "the solo's tricks, as the Skills page lists them"); assert.ok(D.danceTricks({ id: "solo" }).length >= 12); assert.deepEqual(D.danceTricks({ id: "trio" }), []);
 });
 
 test("the tab opens on tiles: four competition dances with 🎵, the class dances in one folded row, no full card", () => {
   resetDom(); clearS(); D.initDances(); D.danceOpen(null); const h = el("#danceList").innerHTML;
-  assert.equal((h.match(/class="dance-tile/g) || []).length, 10); assert.equal((h.match(/dt-music/g) || []).length, 4, "🎵 on the competition dances only");
+  assert.equal((h.match(/class="dance-tile/g) || []).length, 9, "four competition dances + five class dances (1.96.0: no Hip Hop II)"); assert.equal((h.match(/dt-music/g) || []).length, 4, "🎵 on the competition dances only");
   assert.match(h, /onclick="danceOpen\('solo'\)"/); assert.match(h, /event\.stopPropagation\(\);openPlayer\('solo'\)/);
-  assert.match(h, /<details class="card acc class-fold"><summary>🎓 Class dances <span class="chip">6<\/span><\/summary>/); assert.doesNotMatch(h, /class-fold" open/);
+  assert.match(h, /<details class="card acc class-fold"><summary>🎓 Class dances <span class="chip">5<\/span><\/summary>/); assert.doesNotMatch(h, /class-fold" open/); assert.doesNotMatch(h, /Hip Hop II/);
   assert.ok(h.indexOf("danceOpen('pitch-contemp')") < h.indexOf("class-fold"), "the competition dances come first");
   assert.doesNotMatch(h, /More ▸|＋ Note|data-memo=/, "nothing text-heavy on the first screen");
   S.corrections = { a: { id: "a", danceId: "solo", text: "Point", tag: "feet", status: "working" }, b: { id: "b", danceId: "solo", text: "Eyes", tag: "eyes", status: "done" } }; D.renderDances();
