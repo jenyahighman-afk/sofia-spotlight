@@ -24,7 +24,7 @@ export function weekOf(date, plan = activePlan(date)){
   return { ...wk, to: addDays(wk.of, 6), phase: (plan.phases || []).find(p => wk.w >= p.from && wk.w <= p.to) || null, total: plan.weeks.length };
 }
 export const memoryKnees = (date, plan = activePlan(date)) => !!(plan && plan.memoryKneesUntil && date < plan.memoryKneesUntil);
-// Show day (plan15.json `showDay`, most likely Fri Jan 8 until the studio confirms): the one field the ★ checkpoint, the
+// Show day (plan15.json `showDay`, Sat Jan 9 since 1.95.0: the studio's line-up has her in Show 6 and Show 7): the one field the ★ checkpoint, the
 // family mini show and the night-before rule all follow. "" when the plan has none.
 export const showDay = (plan = PLAN15) => (plan && /^\d{4}-\d{2}-\d{2}$/.test(plan.showDay || "") ? plan.showDay : "");
 // What the short home plan is on a studio day (plan15.json rules.studioDays by weekday): "watch" = Hannah's videos and

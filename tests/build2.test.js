@@ -40,7 +40,7 @@ test("checkpoint ids are stable per plan and text; the same text in both plans g
   const a = cpId(plan15, { t: "Family mini show" }), b = cpId(spring, { t: "Family mini show" }); assert.notEqual(a, b); assert.ok(a.startsWith("2026-09-28:") && b.startsWith("2027-01-11:"));
   assert.equal(cpId(plan15, { t: " Family mini show " }), a, "whitespace doesn't change it"); assert.equal(cpId({ ...plan15, weeks: [] }, { t: "Family mini show" }), a, "editing the weeks doesn't change it");
   const all = allCheckpoints(plan15, [], "2026-10-26"); assert.equal(all.length, plan15.checkpoints.length); assert.ok(all.every(c => c.id && c.t)); assert.equal(new Set(all.map(c => c.id)).size, all.length, "unique within a plan");
-  assert.deepEqual(checkpoints("2026-10-26", plan15, []).map(c => c.d), ["2026-10-31", "2026-11-01", "2026-11-29", "2026-12-05", "2026-12-06", "2026-12-06", "2026-12-20", "2026-12-20", "2026-12-27", "2027-01-02", "2027-01-06", "2027-01-08", ""], "the dated list, with the finish lines (1.47.1) and the showings (1.57.0: Dec 5 group, Dec 6 solo + trio until the family picks Dec 12)");
+  assert.deepEqual(checkpoints("2026-10-26", plan15, []).map(c => c.d), ["2026-10-31", "2026-11-01", "2026-11-29", "2026-12-05", "2026-12-06", "2026-12-06", "2026-12-20", "2026-12-20", "2026-12-27", "2027-01-02", "2027-01-07", "2027-01-09", ""], "the dated list, with the finish lines (1.47.1) and the showings (1.57.0: Dec 5 group, Dec 6 solo + trio until the family picks Dec 12)");
   assert.ok(checkpoints("2026-10-26", plan15, []).every(c => c.id), "with ids"); assert.equal(allCheckpoints(spring, [], "2027-01-11").length, spring.checkpoints.length);
 });
 

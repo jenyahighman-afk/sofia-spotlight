@@ -27,7 +27,7 @@ test("the dates that differ from the weekday: closures, the light week, the nigh
   for (const x of ["2026-11-26", "2026-11-27", "2027-01-07"]) // Nov 29 left this list in 1.73.0: the trio private booked that Sunday makes it a studio day
   for (const x of ["2026-11-26", "2026-11-27", "2027-01-07"]) assert.equal(x in d, false, x + ": a home weekday stays a home day, light week or not (one line for every home day)");
   for (const x of ["2026-11-25", "2026-11-28", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26"]) assert.equal(d[x], "home", x + ": a closure's class days are home days"); // 1.92.0: Mon Dec 28 has two privates
-  assert.equal(d["2027-01-08"], "off", "show day: no practice nudge");
+  assert.equal(RM.reminderKind("2027-01-09"), "off", "show day (Sat Jan 9, 1.95.0): no practice nudge"); assert.equal("2027-01-09" in d, false, "a Saturday has no nudge to switch off"); assert.equal("2027-01-08" in d, false, "the night before (Fri Jan 8) stays a home day");
   for (const x of ["2026-11-02", "2026-11-03", "2026-11-05", "2026-11-07", "2026-12-15"]) assert.equal(x in d, false, x + " is its weekday's usual kind");
   assert.equal(d["2027-02-15"], "home", "the Mid-Winter closure's Monday");
 });
@@ -96,7 +96,7 @@ test("the studio's Nov 1 schedule: PITCH's extra Sunday is a studio date and the
 test("a picked showing never touches the countdown: neither date is a show, whichever way the pair is settled", () => {
   for (const pick of [{ "sdt-showing-1206": { chosen: true }, "sdt-showing-1212": { chosen: false } }, { "sdt-showing-1206": { chosen: false }, "sdt-showing-1212": { chosen: true } }, { "sdt-showing-1206": { chosen: false }, "sdt-showing-1212": { chosen: false } }]) {
     S.events = pick; assert.ok(!ST.events().some(e => /showing/.test(e.id)), JSON.stringify(pick)); assert.ok(!ST.nextEvent() || !/showing/i.test(ST.nextEvent().name));
-    assert.equal(ST.events().find(e => e.id === "wf").start, "2027-01-08", "the Winter Showcase stays a show");
+    assert.equal(ST.events().find(e => e.id === "wf").start, "2027-01-09", "the Winter Showcase stays a show");
   }
   S.events = {};
 });

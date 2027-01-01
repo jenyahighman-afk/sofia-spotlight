@@ -32,13 +32,13 @@ test("two tiers: any bite keeps the streak, only the solo (a run, a solo item, a
 });
 
 test("one showDay field: the ★ checkpoint, the family mini show two days before and the night-before rule all follow it", () => {
-  assert.equal(showDay(plan), "2027-01-08"); assert.equal(showDay({}), "");
-  assert.equal(sessionRules("2027-01-07", plan).nightBefore, true); assert.equal(sessionRules("2027-01-08", plan).nightBefore, false); assert.equal(sessionRules("2027-01-06", plan).nightBefore, false);
-  const moved = { ...plan, showDay: "2027-01-09" }; assert.equal(sessionRules("2027-01-08", moved).nightBefore, true, "move the show and the night before moves");
-  assert.equal(checkpoints("2026-10-26", moved, []).find(c => /mini show/.test(c.t)).d, "2027-01-07");
+  assert.equal(showDay(plan), "2027-01-09"); assert.equal(showDay({}), ""); // 1.95.0: Sat Jan 9 (Show 6 and Show 7)
+  assert.equal(sessionRules("2027-01-08", plan).nightBefore, true); assert.equal(sessionRules("2027-01-09", plan).nightBefore, false); assert.equal(sessionRules("2027-01-07", plan).nightBefore, false);
+  const moved = { ...plan, showDay: "2027-01-10" }; assert.equal(sessionRules("2027-01-09", moved).nightBefore, true, "move the show and the night before moves");
+  assert.equal(checkpoints("2026-10-26", moved, []).find(c => /mini show/.test(c.t)).d, "2027-01-08");
   assert.ok(!("nightBefore" in (plan.rules || {})), "no second copy of the date in the rules");
-  assert.match(plan.phases.find(p => p.n === "Rest up").g, /Fri Jan 8/); assert.match(json("phases").find(p => p.n === "Rest up").g, /Fri Jan 8/);
-  assert.match(plan.weeks[14].solo, /Wed Jan 6/); assert.match(plan.weeks[14].extra, /Thu Jan 7/);
+  assert.match(plan.phases.find(p => p.n === "Rest up").g, /Sat Jan 9: Show 6 at 4:30 PM, Show 7 at 6:00 PM/); assert.match(json("phases").find(p => p.n === "Rest up").g, /Sat Jan 9: Show 6 at 4:30 PM, Show 7 at 6:00 PM/);
+  assert.match(plan.weeks[14].solo, /Thu Jan 7/); assert.match(plan.weeks[14].extra, /Fri Jan 8/);
 });
 
 test("Monday is a watching day (Hannah's videos, the solo in her head in the car), every other studio day the memory run", () => {

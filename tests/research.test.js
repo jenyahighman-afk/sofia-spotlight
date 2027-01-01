@@ -42,8 +42,8 @@ test("taper from Dec 28: fewer exercises (one core, one legs, one technique) and
   assert.equal(sessionRules("2026-12-27").taper, false); assert.equal(sessionRules("2026-12-28").taper, true);
   for (const k of ["core", "legs", "tech"]) { assert.ok(count(before, k) >= 2, k); assert.equal(count(taper, k), 1, k); }
   assert.match(taper.find(i => i.id === "solo-run").text, /ONE full-out/);
-  const night = sessionRules("2027-01-07"); assert.equal(night.short, true); assert.equal(night.nightBefore, true);
-  const mr = buildPlan({ ...base, date: "2027-01-07", short: true, nightBefore: true, session: night }); assert.match(mr.find(i => i.id === "mem-top").text, /no full-out tonight/); assert.ok(!mr.some(i => /full out/i.test(i.text) && !/no full-out/.test(i.text)));
+  const night = sessionRules("2027-01-08"); assert.equal(night.short, true); assert.equal(night.nightBefore, true);
+  const mr = buildPlan({ ...base, date: "2027-01-08", short: true, nightBefore: true, session: night }); assert.match(mr.find(i => i.id === "mem-top").text, /no full-out tonight/); assert.ok(!mr.some(i => /full out/i.test(i.text) && !/no full-out/.test(i.text)));
 });
 test("a light week (Thanksgiving, Nov 23) is the memory run, not strength and stretching", () => {
   for (const d of ["2026-11-23", "2026-11-26", "2026-11-29"]) assert.equal(sessionRules(d).short, true, d); assert.equal(sessionRules("2026-11-30").short, false);
